@@ -328,12 +328,15 @@ public final class Login extends javax.swing.JFrame {
                 {
                 }
                 while (rs.next()) {
-                    int id = rs.getInt(1);
-                    String un = rs.getString(2);
-                    Emp.UserId = id;
-                    Emp.UserName = un;
-                    count = count + 1;
-                }
+    int id = rs.getInt(1);
+    String un = rs.getString(2);
+    Emp.UserId = id;
+    Emp.UserName = un;
+    Emp.UserId = rs.getInt("User_id");
+    Emp.UserName = rs.getString("Username");
+    Emp.UserRole = rs.getString("User_type"); // ← हे add करा
+    count = count + 1;
+}
 
                 String access = (comb_usertype.getSelectedItem().toString());
 

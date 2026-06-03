@@ -371,13 +371,12 @@ public final class Student extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_add_btnActionPerformed
 
     private void txtcontactKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtcontactKeyReleased
-        try {
-            int i = Integer.parseInt(txtcontact.getText());
-
-        } catch (NumberFormatException e) {
+        String text = txtemgcontact.getText();
+            if (!text.matches("[0-10]*")) {  // फक्त numbers allow करा
             getToolkit().beep();
-            txtcontact.setText("");
-            JOptionPane.showMessageDialog(null, "You can add numbers only", "Error", JOptionPane.ERROR_MESSAGE);
+            txtemgcontact.setText(text.replaceAll("[^0-10]", ""));
+            JOptionPane.showMessageDialog(null, "You can add numbers only", 
+                "Error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_txtcontactKeyReleased
 

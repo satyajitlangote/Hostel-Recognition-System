@@ -59,7 +59,13 @@ public final class Fees extends javax.swing.JInternalFrame {
         Update_table();
         txtname.requestFocus();
         fees_table.setAutoCreateRowSorter(true);
-        Toolkit toolkit = getToolkit();
+
+        // ✅ हे नवीन add करा
+        txtstuid.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                fetchStudentName();
+            }
+        });
     }
 
     public void tableHeader() {
@@ -84,30 +90,63 @@ public final class Fees extends javax.swing.JInternalFrame {
             SimpleDateFormat sdf = new SimpleDateFormat("hh:mm:ss:a");
         }).start();
     }
-
-    private void Update_table() {
-        
-        String tmp = Emp.UserName;
-        
+private void fetchStudentName() {
+    if (!txtstuid.getText().isEmpty()) {
         try {
-            String sql = "select * from fees where Student_id=?";
+            String sql = "SELECT Name FROM student WHERE Student_id = ?";
             pst = conn.prepareStatement(sql);
-            pst.setString(1, tmp);
+            pst.setString(1, txtstuid.getText());
             rs = pst.executeQuery();
-            fees_table.setModel(net.proteanit.sql.DbUtils.resultSetToTableModel(rs));
+            if (rs.next()) {
+                txtname.setText(rs.getString("Name")); // ✅ Name auto-fill
+            } else {
+                JOptionPane.showMessageDialog(null,
+                    "Student ID सापडला नाही!",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+                txtstuid.setText("");
+                txtname.setText("");
+            }
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, e);
         } finally {
-
             try {
-                rs.close();
-                pst.close();
-
+                if (rs != null) rs.close();
+                if (pst != null) pst.close();
             } catch (SQLException e) {
                 JOptionPane.showMessageDialog(null, e);
             }
         }
     }
+}
+    private void Update_table() {
+    try {
+        String sql;
+        if (Emp.UserRole != null &&
+           (Emp.UserRole.equals("Admin") || Emp.UserRole.equals("Staff"))) {
+            // ✅ Admin/Staff ला सगळे records
+            sql = "select * from fees";
+            pst = conn.prepareStatement(sql);
+        } else {
+            // ✅ Student च्या Username ने Student_id शोधा
+            sql = "select * from fees where Student_id = "
+                + "(select Student_id from student where Name = ?)";
+            pst = conn.prepareStatement(sql);
+            pst.setString(1, Emp.UserName); // satyajit
+        }
+        rs = pst.executeQuery();
+        fees_table.setModel(net.proteanit.sql.DbUtils.resultSetToTableModel(rs));
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(null, e);
+    } finally {
+        try {
+            rs.close();
+            pst.close();
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, e);
+        }
+    }
+}
 
     static class Chooser extends JFileChooser {
 
@@ -630,28 +669,32 @@ public final class Fees extends javax.swing.JInternalFrame {
 
     private void txt_searchKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txt_searchKeyReleased
         
-        String tmp = Emp.UserName;
-        
-        try {
-            String sql = "select * from fees where Student_id=? AND Month=?";
+ try {
+        String sql;
+        if (Emp.UserRole != null &&
+           (Emp.UserRole.equals("Admin") || Emp.UserRole.equals("Staff"))) {
+            sql = "select * from fees where Month = ?";
             pst = conn.prepareStatement(sql);
-            pst.setString(1, tmp);
-            pst.setString(2, txt_search.getText());
-            rs = pst.executeQuery();
-            fees_table.setModel(DbUtils.resultSetToTableModel(rs));
-
+            pst.setString(1, txt_search.getText());
+        } else {
+            sql = "select * from fees where Month = ? AND Student_id = "
+                + "(select Student_id from student where Name = ?)";
+            pst = conn.prepareStatement(sql);
+            pst.setString(1, txt_search.getText());
+            pst.setString(2, Emp.UserName);
+        }
+        rs = pst.executeQuery();
+        fees_table.setModel(DbUtils.resultSetToTableModel(rs));
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(null, e);
+    } finally {
+        try {
+            rs.close();
+            pst.close();
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, e);
-        } finally {
-
-            try {
-                rs.close();
-                pst.close();
-
-            } catch (SQLException e) {
-                JOptionPane.showMessageDialog(null, e);
-            }
         }
+    }
     }//GEN-LAST:event_txt_searchKeyReleased
 
     private void btnresetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnresetActionPerformed

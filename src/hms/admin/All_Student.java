@@ -37,7 +37,13 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
 import net.proteanit.sql.DbUtils;
+import org.apache.poi.ss.usermodel.FillPatternType;
+import org.apache.poi.ss.usermodel.HorizontalAlignment;
+import org.apache.poi.ss.usermodel.IndexedColors;
+import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.xssf.usermodel.XSSFCell;
+import org.apache.poi.xssf.usermodel.XSSFCellStyle;
+import org.apache.poi.xssf.usermodel.XSSFColor;
 import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -92,11 +98,9 @@ public final class All_Student extends javax.swing.JInternalFrame {
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, e);
         } finally {
-
             try {
                 rs.close();
                 pst.close();
-
             } catch (SQLException e) {
                 JOptionPane.showMessageDialog(null, e);
             }
@@ -104,9 +108,7 @@ public final class All_Student extends javax.swing.JInternalFrame {
     }
 
     static class Chooser extends JFileChooser {
-
-        protected JDialog createDialog(Component parent)
-                throws HeadlessException {
+        protected JDialog createDialog(Component parent) throws HeadlessException {
             JDialog dlg = super.createDialog(parent);
             dlg.setLocation(500, 300);
             return dlg;
@@ -114,7 +116,6 @@ public final class All_Student extends javax.swing.JInternalFrame {
     }
 
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         jPanel3 = new javax.swing.JPanel();
@@ -132,14 +133,8 @@ public final class All_Student extends javax.swing.JInternalFrame {
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
+        jPanel3Layout.setHorizontalGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 100, Short.MAX_VALUE));
+        jPanel3Layout.setVerticalGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 100, Short.MAX_VALUE));
 
         setBorder(javax.swing.BorderFactory.createEtchedBorder());
         setVisible(true);
@@ -148,54 +143,41 @@ public final class All_Student extends javax.swing.JInternalFrame {
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel4.setBackground(new java.awt.Color(251, 251, 251));
-        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Search", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 18), new java.awt.Color(32, 40, 53))); // NOI18N
+        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Search", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 18), new java.awt.Color(32, 40, 53)));
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel2.setFont(new java.awt.Font("Tahoma", 0, 15)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Tahoma", 0, 15));
         jLabel2.setForeground(new java.awt.Color(32, 40, 53));
         jLabel2.setText("Student ID: ");
         jPanel4.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 30, 90, 40));
 
         txt_search.setToolTipText("Type here to search");
         txt_search.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txt_searchKeyReleased(evt);
-            }
+            public void keyReleased(java.awt.event.KeyEvent evt) { txt_searchKeyReleased(evt); }
         });
         jPanel4.add(txt_search, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 30, 750, 37));
 
         btnreset.setText("Reset");
         btnreset.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnreset.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnresetActionPerformed(evt);
-            }
+            public void actionPerformed(java.awt.event.ActionEvent evt) { btnresetActionPerformed(evt); }
         });
         jPanel4.add(btnreset, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 30, 102, 38));
 
         jPanel1.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 360, 1010, 90));
 
         jPanel8.setBackground(new java.awt.Color(251, 251, 251));
-        jPanel8.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Student Details", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 18), new java.awt.Color(32, 40, 53))); // NOI18N
+        jPanel8.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Student Details", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 18), new java.awt.Color(32, 40, 53)));
         jPanel8.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         student_table.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null, null}
-            },
-            new String [] {
-                "Name", "Address", "Gender", "Guardian", "Student ID", "Study Year", "NIC/Passport", "Contact No", "Email", "Emg Contact", "Study Programme", "Room No"
-            }
+            new Object[][] {{null,null,null,null,null,null,null,null,null,null,null,null},{null,null,null,null,null,null,null,null,null,null,null,null},{null,null,null,null,null,null,null,null,null,null,null,null},{null,null,null,null,null,null,null,null,null,null,null,null}},
+            new String[]{"Name","Address","Gender","Guardian","Student ID","Study Year","NIC/Passport","Contact No","Email","Emg Contact","Study Programme","Room No"}
         ));
         student_table.setEnabled(false);
         student_table.getTableHeader().setReorderingAllowed(false);
         jScrollPane1.setViewportView(student_table);
-
         jPanel8.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 41, 970, 290));
-
         jPanel1.add(jPanel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 0, 1010, 350));
 
         jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
@@ -204,18 +186,14 @@ public final class All_Student extends javax.swing.JInternalFrame {
         btnpdf.setText("Export as Pdf");
         btnpdf.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnpdf.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnpdfActionPerformed(evt);
-            }
+            public void actionPerformed(java.awt.event.ActionEvent evt) { btnpdfActionPerformed(evt); }
         });
         jPanel2.add(btnpdf, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 10, 140, 38));
 
         btnexcel.setText("Export to Excel");
         btnexcel.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnexcel.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnexcelActionPerformed(evt);
-            }
+            public void actionPerformed(java.awt.event.ActionEvent evt) { btnexcelActionPerformed(evt); }
         });
         jPanel2.add(btnexcel, new org.netbeans.lib.awtextra.AbsoluteConstraints(830, 10, 150, 38));
 
@@ -223,331 +201,287 @@ public final class All_Student extends javax.swing.JInternalFrame {
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 1063, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 611, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 396, Short.MAX_VALUE))
-        );
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 1063, Short.MAX_VALUE));
+        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 611, javax.swing.GroupLayout.PREFERRED_SIZE).addGap(0, 396, Short.MAX_VALUE)));
 
         getAccessibleContext().setAccessibleDescription("");
-
         pack();
-    }// </editor-fold>//GEN-END:initComponents
+    }
 
-    private void btnresetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnresetActionPerformed
+    private void btnresetActionPerformed(java.awt.event.ActionEvent evt) {
         Update_table();
         txt_search.setText("");
-    }//GEN-LAST:event_btnresetActionPerformed
+    }
 
-    private void btnpdfActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnpdfActionPerformed
-        String path = "";
+    private void btnpdfActionPerformed(java.awt.event.ActionEvent evt) {
         Chooser j = new Chooser();
-        j.setDialogTitle("Export as Pdf");
-        FileNameExtensionFilter fnef = new FileNameExtensionFilter("PDF FILE", "pdf");
-        j.setFileFilter(fnef);
-        int pdfChooser = j.showSaveDialog(this);
+        j.setDialogTitle("Export Student Report as PDF");
+        j.setFileFilter(new FileNameExtensionFilter("PDF FILE", "pdf"));
+        if (j.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) return;
 
-        if (pdfChooser == JFileChooser.APPROVE_OPTION) {
-            path = j.getSelectedFile().getPath();
+        String path = j.getSelectedFile().getPath();
+        com.itextpdf.text.Document doc = new com.itextpdf.text.Document(PageSize.A4.rotate());
 
-            com.itextpdf.text.Font blueFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 12, com.itextpdf.text.Font.NORMAL, new BaseColor(25, 27, 82));
-            com.itextpdf.text.Document doc = new com.itextpdf.text.Document(PageSize.A4.rotate());
+        try {
+            PdfWriter.getInstance(doc, new FileOutputStream(path + ".pdf"));
+            doc.open();
+
+            com.itextpdf.text.Font titleFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 22, new BaseColor(15, 110, 86));
+            com.itextpdf.text.Font subFont   = FontFactory.getFont(FontFactory.HELVETICA, 11, new BaseColor(100, 100, 100));
+            com.itextpdf.text.Font whiteFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 9, BaseColor.WHITE);
+            com.itextpdf.text.Font normalFont= FontFactory.getFont(FontFactory.HELVETICA, 8, new BaseColor(50, 50, 50));
+            com.itextpdf.text.Font boldFont  = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 10, new BaseColor(15, 110, 86));
+
+            // Title
+            Paragraph title = new Paragraph("HMS · Hostel Management System\n", titleFont);
+            title.setAlignment(ALIGN_CENTER);
+            doc.add(title);
+
+            Paragraph subtitle = new Paragraph("All Student Living Report \n\n", subFont);
+            subtitle.setAlignment(ALIGN_CENTER);
+            doc.add(subtitle);
+
+            // Date & User
             Calendar cal = new GregorianCalendar();
-            int month = cal.get(Calendar.MONTH);
-            int year = cal.get(Calendar.YEAR);
-            int day = cal.get(Calendar.DAY_OF_MONTH);
+            String dateStr = cal.get(Calendar.YEAR) + "." + (cal.get(Calendar.MONTH)+1) + "." + cal.get(Calendar.DAY_OF_MONTH);
+            Paragraph meta = new Paragraph("Date: " + dateStr + "     Generated by: " + Emp.UserName + "     Total Students: " + student_table.getRowCount(), subFont);
+            meta.setAlignment(ALIGN_CENTER);
+            doc.add(meta);
+            doc.add(new Paragraph("\n"));
 
-            try {
-                PdfWriter.getInstance((com.itextpdf.text.Document) doc, new FileOutputStream(path + ".pdf"));
-                doc.open();
+            // Summary Cards
+            PdfPTable summary = new PdfPTable(3);
+            summary.setWidthPercentage(100);
+            summary.setSpacingBefore(8f);
+            summary.setSpacingAfter(16f);
 
-                doc.add(new Paragraph((new Chunk("Student Details Report" + "\n", blueFont))));
-                doc.add(new Paragraph((year) + "." + (month + 1) + "." + day));
-                PdfPTable tb1 = new PdfPTable(12);
-                tb1.setHorizontalAlignment(ALIGN_CENTER);
-                tb1.setWidthPercentage(100);
-                tb1.setSpacingBefore(10f);
-                tb1.setSpacingAfter(10f);
+            String[][] cards = {
+                {"Total Students", String.valueOf(student_table.getRowCount())},
+                {"Report Type", "Student Living"},
+                {"Generated By", Emp.UserName}
+            };
+            BaseColor[] cardColors = {
+                new BaseColor(225,245,238),
+                new BaseColor(230,241,251),
+                new BaseColor(241,245,241)
+            };
 
-                PdfPCell cell = new PdfPCell(new Paragraph("Student Details"));
-                cell.setColspan(12);
-                cell.setHorizontalAlignment(ALIGN_CENTER);
-                cell.setBackgroundColor(new BaseColor(0, 166, 80));
-                cell.setPadding(10.0f);
-                tb1.addCell(cell);
-
-                PdfPCell cell2 = new PdfPCell(new Paragraph("Name"));
-                cell2.setColspan(1);
-                cell2.setBackgroundColor(BaseColor.LIGHT_GRAY);
-                cell2.setPadding(5.0f);
-                tb1.addCell(cell2);
-
-                PdfPCell cell3 = new PdfPCell(new Paragraph("Address"));
-                cell3.setColspan(1);
-                cell3.setBackgroundColor(BaseColor.LIGHT_GRAY);
-                cell3.setPadding(5.0f);
-                tb1.addCell(cell3);
-
-                PdfPCell cell4 = new PdfPCell(new Paragraph("Gender"));
-                cell4.setColspan(1);
-                cell4.setBackgroundColor(BaseColor.LIGHT_GRAY);
-                cell4.setPadding(5.0f);
-                tb1.addCell(cell4);
-
-                PdfPCell cell5 = new PdfPCell(new Paragraph("Guardian"));
-                cell5.setColspan(1);
-                cell5.setBackgroundColor(BaseColor.LIGHT_GRAY);
-                cell5.setPadding(5.0f);
-                tb1.addCell(cell5);
-
-                PdfPCell cell6 = new PdfPCell(new Paragraph("Student_id"));
-                cell6.setColspan(1);
-                cell6.setBackgroundColor(BaseColor.LIGHT_GRAY);
-                cell6.setPadding(5.0f);
-                tb1.addCell(cell6);
-
-                PdfPCell cell7 = new PdfPCell(new Paragraph("Study_year"));
-                cell7.setColspan(1);
-                cell7.setBackgroundColor(BaseColor.LIGHT_GRAY);
-                cell7.setPadding(5.0f);
-                tb1.addCell(cell7);
-
-                PdfPCell cell8 = new PdfPCell(new Paragraph("NIC"));
-                cell8.setColspan(1);
-                cell8.setBackgroundColor(BaseColor.LIGHT_GRAY);
-                cell8.setPadding(5.0f);
-                tb1.addCell(cell8);
-
-                PdfPCell cell9 = new PdfPCell(new Paragraph("Contact_no"));
-                cell9.setColspan(1);
-                cell9.setBackgroundColor(BaseColor.LIGHT_GRAY);
-                cell9.setPadding(5.0f);
-                tb1.addCell(cell9);
-
-                PdfPCell cell10 = new PdfPCell(new Paragraph("Email"));
-                cell10.setColspan(1);
-                cell10.setBackgroundColor(BaseColor.LIGHT_GRAY);
-                cell10.setPadding(5.0f);
-                tb1.addCell(cell10);
-
-                PdfPCell cell11 = new PdfPCell(new Paragraph("Emg_contact"));
-                cell11.setColspan(1);
-                cell11.setBackgroundColor(BaseColor.LIGHT_GRAY);
-                cell11.setPadding(5.0f);
-                tb1.addCell(cell11);
-
-                PdfPCell cell12 = new PdfPCell(new Paragraph("Programme"));
-                cell12.setColspan(1);
-                cell12.setBackgroundColor(BaseColor.LIGHT_GRAY);
-                cell12.setPadding(5.0f);
-                tb1.addCell(cell12);
-
-                PdfPCell cell13 = new PdfPCell(new Paragraph("Room_no"));
-                cell13.setColspan(1);
-                cell13.setBackgroundColor(BaseColor.LIGHT_GRAY);
-                cell13.setPadding(5.0f);
-                tb1.addCell(cell13);
-
-                for (int i = 0; i < student_table.getRowCount(); i++) {
-
-                    String name = student_table.getValueAt(i, 0).toString();
-                    String address = student_table.getValueAt(i, 1).toString();
-                    String gender = student_table.getValueAt(i, 2).toString();
-                    String guardian = student_table.getValueAt(i, 3).toString();
-                    String id = student_table.getValueAt(i, 4).toString();
-                    String study_year = student_table.getValueAt(i, 5).toString();
-                    String nic = student_table.getValueAt(i, 6).toString();
-                    String contact_no = student_table.getValueAt(i, 7).toString();
-                    String email = student_table.getValueAt(i, 8).toString();
-                    String emg_contact = student_table.getValueAt(i, 9).toString();
-                    String programme = student_table.getValueAt(i, 10).toString();
-                    String room_no = student_table.getValueAt(i, 11).toString();
-
-                    tb1.addCell(name);
-                    tb1.addCell(address);
-                    tb1.addCell(gender);
-                    tb1.addCell(guardian);
-                    tb1.addCell(id);
-                    tb1.addCell(study_year);
-                    tb1.addCell(nic);
-                    tb1.addCell(contact_no);
-                    tb1.addCell(email);
-                    tb1.addCell(emg_contact);
-                    tb1.addCell(programme);
-                    tb1.addCell(room_no);
-                }
-                doc.add(tb1);
-                getToolkit().beep();
-                JOptionPane.showMessageDialog(null, "Export Successfully");
-            } catch (FileNotFoundException | DocumentException ex) {
-                JOptionPane.showMessageDialog(null, ex);
+            for (int c = 0; c < 3; c++) {
+                PdfPCell sc = new PdfPCell();
+                sc.setBackgroundColor(cardColors[c]);
+                sc.setPadding(12f);
+                Paragraph sp = new Paragraph();
+                sp.add(new Chunk(cards[c][0] + "\n", subFont));
+                sp.add(new Chunk(cards[c][1], titleFont));
+                sc.addElement(sp);
+                summary.addCell(sc);
             }
+            doc.add(summary);
+
+            // Student Table
+            PdfPTable tb1 = new PdfPTable(12);
+            tb1.setWidthPercentage(100);
+            float[] widths = {1.8f,1.5f,1f,1.5f,1.2f,1.2f,1.2f,1.5f,2f,1.5f,1.8f,1.2f};
+            tb1.setWidths(widths);
+            tb1.setSpacingBefore(5f);
+
+            String[] headers = {"Name","Address","Gender","Guardian","Student ID","Study Year","NIC","Contact","Email","Emg Contact","Programme","Room No"};
+            for (String h : headers) {
+                PdfPCell hc = new PdfPCell(new Paragraph(h, whiteFont));
+                hc.setBackgroundColor(new BaseColor(15,110,86));
+                hc.setPadding(7f);
+                hc.setHorizontalAlignment(ALIGN_CENTER);
+                tb1.addCell(hc);
+            }
+
+            for (int i = 0; i < student_table.getRowCount(); i++) {
+                BaseColor rowColor = (i % 2 == 0) ? BaseColor.WHITE : new BaseColor(245,250,248);
+                for (int col = 0; col < 12; col++) {
+                    Object val = student_table.getValueAt(i, col);
+                    PdfPCell dc = new PdfPCell(new Paragraph(val != null ? val.toString() : "-", normalFont));
+                    dc.setBackgroundColor(rowColor);
+                    dc.setPadding(6f);
+                    dc.setHorizontalAlignment(ALIGN_CENTER);
+                    tb1.addCell(dc);
+                }
+            }
+
+            // Total row
+            PdfPCell totalCell = new PdfPCell(new Paragraph("Total Students: " + student_table.getRowCount(), boldFont));
+            totalCell.setColspan(12);
+            totalCell.setBackgroundColor(new BaseColor(225,245,238));
+            totalCell.setPadding(8f);
+            totalCell.setHorizontalAlignment(com.itextpdf.text.Element.ALIGN_RIGHT);
+            tb1.addCell(totalCell);
+            doc.add(tb1);
+
+            // Footer
+            doc.add(new Paragraph("\n"));
+            Paragraph footer = new Paragraph("HMS · Hostel Management System · Page 1 of 1", subFont);
+            footer.setAlignment(ALIGN_CENTER);
+            doc.add(footer);
+
+            getToolkit().beep();
+            JOptionPane.showMessageDialog(null, "PDF Export Successfully!");
+
+        } catch (FileNotFoundException | DocumentException ex) {
+            JOptionPane.showMessageDialog(null, ex);
+        } finally {
             doc.close();
-
-            try {
-                Date currentDate = GregorianCalendar.getInstance().getTime();
-                DateFormat df = DateFormat.getDateInstance();
-                String dateString = df.format(currentDate);
-
-                Date d = new Date();
-                SimpleDateFormat sdf = new SimpleDateFormat("HH:mm:ss");
-                String timeString = sdf.format(d);
-
-                String value0 = timeString;
-                String values = dateString;
-
-                int value = Emp.UserId;
-                String reg = "insert into logs (User_id,Date,Status) values ('" + value + "','" + value0 + " / " + values + "','Export student details as PDF')";
-                pst = conn.prepareStatement(reg);
-                pst.execute();
-
-            } catch (SQLException e) {
-                JOptionPane.showMessageDialog(null, e);
-            } finally {
-
-                try {
-                    pst.close();
-                } catch (SQLException e) {
-                    JOptionPane.showMessageDialog(null, e);
-                }
-            }
         }
-    }//GEN-LAST:event_btnpdfActionPerformed
 
-    private void btnexcelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnexcelActionPerformed
-        FileOutputStream excelFOU = null;
-        BufferedOutputStream excelBOU = null;
-        XSSFWorkbook excelJTableExport = null;
+        // Log
+        try {
+            Date d = new Date();
+            SimpleDateFormat sdf = new SimpleDateFormat("HH:mm:ss");
+            DateFormat df = DateFormat.getDateInstance();
+            String reg = "insert into logs (User_id,Date,Status) values ('" + Emp.UserId + "','" + sdf.format(d) + " / " + df.format(d) + "','Export student details as PDF')";
+            pst = conn.prepareStatement(reg);
+            pst.execute();
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, e);
+        } finally {
+            try { pst.close(); } catch (SQLException e) {}
+        }
+    }
 
-        DefaultTableModel model = (DefaultTableModel) student_table.getModel();
-
+    private void btnexcelActionPerformed(java.awt.event.ActionEvent evt) {
         Chooser excelFileChooser = new Chooser();
         excelFileChooser.setDialogTitle("Export to Excel");
-        FileNameExtensionFilter fnef = new FileNameExtensionFilter("EXCEL FILE", "xls", "xlsx", "xlsm");
-        excelFileChooser.setFileFilter(fnef);
-        int excelChooser = excelFileChooser.showSaveDialog(this);
+        excelFileChooser.setFileFilter(new FileNameExtensionFilter("EXCEL FILE", "xlsx"));
+        if (excelFileChooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) return;
 
-        if (excelChooser == JFileChooser.APPROVE_OPTION) {
+        FileOutputStream excelFOU = null;
+        BufferedOutputStream excelBOU = null;
+        XSSFWorkbook workbook = null;
 
-            try {
-                excelJTableExport = new XSSFWorkbook();
-                XSSFSheet excelSheet = excelJTableExport.createSheet("Student Details Report");
+        try {
+            workbook = new XSSFWorkbook();
+            XSSFSheet sheet = workbook.createSheet("Student Living Report");
 
-                excelSheet.setColumnWidth(1, 8000);
-                excelSheet.setColumnWidth(2, 4000);
-                excelSheet.setColumnWidth(3, 10000);
-                excelSheet.setColumnWidth(4, 10000);
-                excelSheet.setColumnWidth(5, 4000);
-                excelSheet.setColumnWidth(6, 4000);
-                excelSheet.setColumnWidth(7, 4000);
-                excelSheet.setColumnWidth(8, 8000);
-                excelSheet.setColumnWidth(9, 4000);
-                excelSheet.setColumnWidth(10, 4000);
-                excelSheet.setColumnWidth(11, 4000);
-                excelSheet.setColumnWidth(12, 4000);
+            // Column widths
+            int[] colWidths = {5000,5000,3000,5000,3500,3500,4000,4500,7000,4500,5000,3500};
+            for (int i = 0; i < colWidths.length; i++) sheet.setColumnWidth(i, colWidths[i]);
 
-                XSSFRow header = excelSheet.createRow(0);
+            // Title style
+            XSSFCellStyle titleStyle = workbook.createCellStyle();
+            org.apache.poi.ss.usermodel.Font titleFont = workbook.createFont();
+            titleFont.setBold(true);
+            titleFont.setFontHeightInPoints((short) 16);
+            titleFont.setColor(new XSSFColor(new byte[]{(byte)15,(byte)110,(byte)86}));
+            titleStyle.setFont(titleFont);
+            titleStyle.setAlignment(HorizontalAlignment.CENTER);
 
-                for (int i = 0; i < model.getColumnCount(); i++) {
-                    XSSFCell cell = header.createCell(i);
-                    cell.setCellValue(model.getColumnName(i));
-                }
+            // Header style
+            XSSFCellStyle headerStyle = workbook.createCellStyle();
+            org.apache.poi.ss.usermodel.Font headerFont = workbook.createFont();
+            headerFont.setBold(true);
+            headerFont.setFontHeightInPoints((short) 11);
+            headerFont.setColor(IndexedColors.WHITE.getIndex());
+            headerStyle.setFont(headerFont);
+            headerStyle.setFillForegroundColor(new XSSFColor(new byte[]{(byte)15,(byte)110,(byte)86}));
+            headerStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+            headerStyle.setAlignment(HorizontalAlignment.CENTER);
 
-                for (int i = 0; i < model.getRowCount(); i++) {
+            // Even row style
+            XSSFCellStyle evenStyle = workbook.createCellStyle();
+            evenStyle.setFillForegroundColor(new XSSFColor(new byte[]{(byte)245,(byte)250,(byte)248}));
+            evenStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+            evenStyle.setAlignment(HorizontalAlignment.CENTER);
 
-                    XSSFRow excelRow = excelSheet.createRow(i + 1);
+            // Normal row style
+            XSSFCellStyle normalStyle = workbook.createCellStyle();
+            normalStyle.setAlignment(HorizontalAlignment.CENTER);
 
-                    for (int j = 0; j < model.getColumnCount(); j++) {
-                        XSSFCell excelCell = excelRow.createCell(j);
-                        excelCell.setCellValue(model.getValueAt(i, j).toString());
-                    }
-                }
-                excelFOU = new FileOutputStream(excelFileChooser.getSelectedFile() + ".xlsx");
-                excelBOU = new BufferedOutputStream(excelFOU);
-                excelJTableExport.write(excelBOU);
-                getToolkit().beep();
-                JOptionPane.showMessageDialog(null, "Export Successfully");
+            // Row 0 - Title
+            XSSFRow titleRow = sheet.createRow(0);
+            titleRow.setHeightInPoints(30);
+            XSSFCell titleCell = titleRow.createCell(0);
+            titleCell.setCellValue("HMS · Hostel Management System — Student Living Report");
+            titleCell.setCellStyle(titleStyle);
+            sheet.addMergedRegion(new CellRangeAddress(0,0,0,11));
 
-            } catch (FileNotFoundException e) {
-                JOptionPane.showMessageDialog(null, e);
-            } catch (IOException e) {
-                JOptionPane.showMessageDialog(null, e);
-            } finally {
-                try {
-                    if (excelBOU != null) {
-                        excelBOU.close();
-                    }
-                    if (excelFOU != null) {
-                        excelFOU.close();
-                    }
-                    if (excelJTableExport != null) {
-                        excelJTableExport.close();
-                    }
-                } catch (IOException e) {
-                    JOptionPane.showMessageDialog(null, e);
+            // Row 1 - Meta
+            XSSFRow metaRow = sheet.createRow(1);
+            XSSFCell metaCell = metaRow.createCell(0);
+            Calendar cal = new GregorianCalendar();
+            metaCell.setCellValue("Date: " + cal.get(Calendar.YEAR) + "." + (cal.get(Calendar.MONTH)+1) + "." + cal.get(Calendar.DAY_OF_MONTH) + "     Generated by: " + Emp.UserName + "     Total Students: " + student_table.getRowCount());
+            sheet.addMergedRegion(new CellRangeAddress(1,1,0,11));
+
+            // Row 2 - Empty
+            sheet.createRow(2);
+
+            // Row 3 - Headers
+            XSSFRow headerRow = sheet.createRow(3);
+            headerRow.setHeightInPoints(20);
+            String[] headers = {"Name","Address","Gender","Guardian","Student ID","Study Year","NIC/Passport","Contact No","Email","Emg Contact","Study Programme","Room No"};
+            for (int i = 0; i < headers.length; i++) {
+                XSSFCell cell = headerRow.createCell(i);
+                cell.setCellValue(headers[i]);
+                cell.setCellStyle(headerStyle);
+            }
+
+            // Data rows
+            DefaultTableModel model = (DefaultTableModel) student_table.getModel();
+            for (int i = 0; i < model.getRowCount(); i++) {
+                XSSFRow row = sheet.createRow(i + 4);
+                row.setHeightInPoints(18);
+                for (int j = 0; j < model.getColumnCount(); j++) {
+                    XSSFCell cell = row.createCell(j);
+                    Object val = model.getValueAt(i, j);
+                    cell.setCellValue(val != null ? val.toString() : "");
+                    cell.setCellStyle(i % 2 == 0 ? normalStyle : evenStyle);
                 }
             }
+
+            excelFOU = new FileOutputStream(excelFileChooser.getSelectedFile() + ".xlsx");
+            excelBOU = new BufferedOutputStream(excelFOU);
+            workbook.write(excelBOU);
+            getToolkit().beep();
+            JOptionPane.showMessageDialog(null, "Excel Export Successfully!");
+
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(null, e);
+        } finally {
             try {
-                Date currentDate = GregorianCalendar.getInstance().getTime();
-                DateFormat df = DateFormat.getDateInstance();
-                String dateString = df.format(currentDate);
-
-                Date d = new Date();
-                SimpleDateFormat sdf = new SimpleDateFormat("HH:mm:ss");
-                String timeString = sdf.format(d);
-
-                String value0 = timeString;
-                String values = dateString;
-
-                int value = Emp.UserId;
-                String reg = "insert into logs (User_id,Date,Status) values ('" + value + "','" + value0 + " / " + values + "','Export student details to Excel')";
-                pst = conn.prepareStatement(reg);
-                pst.execute();
-            } catch (SQLException e) {
+                if (excelBOU != null) excelBOU.close();
+                if (excelFOU != null) excelFOU.close();
+                if (workbook != null) workbook.close();
+            } catch (IOException e) {
                 JOptionPane.showMessageDialog(null, e);
-            } finally {
-
-                try {
-                    pst.close();
-
-                } catch (SQLException e) {
-                    JOptionPane.showMessageDialog(null, e);
-                }
             }
         }
 
-    }//GEN-LAST:event_btnexcelActionPerformed
-
-    private void txt_searchKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txt_searchKeyReleased
+        // Log
         try {
+            Date d = new Date();
+            SimpleDateFormat sdf = new SimpleDateFormat("HH:mm:ss");
+            DateFormat df = DateFormat.getDateInstance();
+            String reg = "insert into logs (User_id,Date,Status) values ('" + Emp.UserId + "','" + sdf.format(d) + " / " + df.format(d) + "','Export student details to Excel')";
+            pst = conn.prepareStatement(reg);
+            pst.execute();
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, e);
+        } finally {
+            try { pst.close(); } catch (SQLException e) {}
+        }
+    }
 
-            String sql = "select * from student where Student_id=? ";
-
+    private void txt_searchKeyReleased(java.awt.event.KeyEvent evt) {
+        try {
+            String sql = "select * from student where Student_id=?";
             pst = conn.prepareStatement(sql);
             pst.setString(1, txt_search.getText());
             rs = pst.executeQuery();
             student_table.setModel(DbUtils.resultSetToTableModel(rs));
-
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, e);
         } finally {
-
-            try {
-                rs.close();
-                pst.close();
-
-            } catch (SQLException e) {
-                JOptionPane.showMessageDialog(null, e);
-            }
+            try { rs.close(); pst.close(); } catch (SQLException e) {}
         }
-    }//GEN-LAST:event_txt_searchKeyReleased
+    }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
+    // Variables declaration
     private javax.swing.JButton btnexcel;
     private javax.swing.JButton btnpdf;
     private javax.swing.JButton btnreset;
@@ -560,5 +494,4 @@ public final class All_Student extends javax.swing.JInternalFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable student_table;
     private javax.swing.JTextField txt_search;
-    // End of variables declaration//GEN-END:variables
 }

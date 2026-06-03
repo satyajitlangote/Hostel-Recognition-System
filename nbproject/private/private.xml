@@ -3,31 +3,20 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/D:/OOP_Project/HMS/src/hms/style/FlatIntelliJLaf.properties</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/student/Contact.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/Emp.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/admin/Manage_Staff.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/admin/All_Student.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/admin/Student.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/student/Fees.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/student/Rules.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/HMS.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/Splash.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/admin/Rooms.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/Signup.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/admin/Inner_Dashboard.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/student/Inner_Dashboard.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/staff/Dashboard.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/student/Dashboard.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/student/Student.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/student/Rooms.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/admin/Fees.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/Login.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/admin/Activity.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/About.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/Profile.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/db.java</file>
-            <file>file:/D:/OOP_Project/HMS/src/hms/admin/Dashboard.java</file>
+            <file>file:/D:/hostel-management-system/src/hms/About.java</file>
+            <file>file:/D:/hostel-management-system/src/hms/HMS.java</file>
+            <file>file:/D:/hostel-management-system/src/hms/db.java</file>
+            <file>file:/D:/hostel-management-system/src/hms/admin/Dashboard.java</file>
+            <file>file:/D:/hostel-management-system/src/hms/student/Contact.java</file>
+            <file>file:/D:/hostel-management-system/src/hms/student/Dashboard.java</file>
+            <file>file:/D:/hostel-management-system/src/hms/student/Inner_Dashboard.java</file>
+            <file>file:/D:/hostel-management-system/src/hms/student/Fees.java</file>
+            <file>file:/D:/hostel-management-system/src/hms/student/Student.java</file>
+            <file>file:/D:/hostel-management-system/src/hms/Emp.java</file>
+            <file>file:/D:/hostel-management-system/src/hms/Login.java</file>
+            <file>file:/D:/hostel-management-system/src/hms/admin/Fees.java</file>
+            <file>file:/D:/hostel-management-system/src/hms/admin/Student.java</file>
+            <file>file:/D:/hostel-management-system/src/hms/admin/All_Student.java</file>
         </group>
     </open-files>
 </project-private>
